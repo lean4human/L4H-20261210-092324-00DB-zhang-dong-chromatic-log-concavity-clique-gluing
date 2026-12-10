@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-092324-00DB-zhang-dong-chromatic-log-concavity-clique-gluing",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Zhang and Dong ask for graph classes beyond chordal graphs in which the ordinary chromatic polynomial obeys\n$$\nP_G(x)^2\\ge P_G(x-1)P_G(x+1)\\qquad\\text{for every real }x\\ge\\omega(G).\n$$\nEstablish the following two gluing results.\n\n1. Start with one vertex. At each step, attach a complete graph $K_m$ along a clique $K_s$ with $1\\le s<m$, or attach an odd cycle of length at least five along a vertex or an edge. For every resulting graph $G$ with $\\omega(G)\\ge 3$, prove the strict inequality $P_G(x)^2>P_G(x-1)P_G(x+1)$ for all real $x\\ge\\omega(G)$.\n2. Start with an odd cycle of length at least five and attach further odd cycles of length at least five along vertices or edges. Prove that every resulting graph $G$ is connected, that $\\omega(G)=2$, and that the weak inequality holds for every real $x\\ge 2$ if and only if the cycle rank $|E(G)|-|V(G)|+1$ is odd.",
+          "title": "Chromatic Log-Concavity for Clique and Odd-Cycle Gluings (Zhang–Dong, Problem 6)",
+          "value": "Gluing a pentagon to a triangle along an edge gives a nonchordal example at clique number three. At clique number two, the cycle rank decides whether the inequality holds on the whole real interval for the second family."
+        },
+        "zh": {
+          "statement": "Zhang 和 Dong 问，除了弦图，还有哪些图类的普通色多项式满足\n$$\nP_G(x)^2\\ge P_G(x-1)P_G(x+1)\\qquad\\text{对所有实数 }x\\ge\\omega(G).\n$$\n证明以下两类粘合构造的结论。\n\n1. 从单个顶点开始。每一步沿一个团 $K_s$ 粘上完全图 $K_m$，其中 $1\\le s<m$，或沿一个顶点或一条边粘上长度至少为 $5$ 的奇圈。证明每个满足 $\\omega(G)\\ge3$ 的所得图 $G$，对所有实数 $x\\ge\\omega(G)$ 都有严格不等式 $P_G(x)^2>P_G(x-1)P_G(x+1)$。\n2. 从一个长度至少为 $5$ 的奇圈开始，再沿顶点或边逐次粘上长度至少为 $5$ 的奇圈。证明每个所得图 $G$ 都连通且满足 $\\omega(G)=2$，且上述非严格不等式对所有实数 $x\\ge2$ 都成立，当且仅当圈秩 $|E(G)|-|V(G)|+1$ 为奇数。",
+          "title": "完全图与奇圈粘合所得图的色多项式取值对数凹性（Zhang–Dong 第 6 题）",
+          "value": "把五边形沿一条边粘到三角形上，可得到团数为三的非弦图实例。对于团数为二的第二类图，圈秩的奇偶性决定不等式是否在整个实数区间上成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Meiqiao Zhang",
+          "Fengming Dong"
+        ],
+        "locator": "§5, Problem 6, printed p. 11 (PDF p. 11).",
+        "path": "README.md",
+        "prior_credit": "Zhang and Dong posed Problem 6. Their Theorem 1 gives the general real threshold n − 1, and §5 proves the clique-number threshold for chordal graphs. GPT Pro proposed the two gluing results and Codex checked and documented their written proofs in the cited TrureTuring archive. The registered target expresses these two concrete answers to the class-finding question.",
+        "revision": "77914f3d6d2b04173ff0c71f71fcf366ab3df316",
+        "sha256": "10fc6ea78a4a8221c026f5e32e3982579967922967d0d785d6c306ca35c9a9d3"
+      },
+      "state": "preparing",
+      "target_digest": "8aecddbeed1aa2fbcd183ad1e5d2a5c85135c9a3e610ac2ff00918abbce273e5"
+    }
+  }
 }
