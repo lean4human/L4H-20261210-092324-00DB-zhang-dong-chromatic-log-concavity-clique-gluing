@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bound includes graphs of order two. An order-two graph cannot pass the mixed clique threshold or have a cycle of length at least five.",
+      "clause": "finite-simple-graph-order",
+      "conclusion": "Both graph-class implications are asserted for every eligible finite simple graph and every polynomial satisfying the stated coloring condition.",
+      "definitions": "Fin n is the finite vertex set of cardinality n, and SimpleGraph supplies a symmetric and irreflexive adjacency relation.",
+      "dependencies": "The order parameter gives the size of the vertex set for both the clique-size bound and the edge-based cycle-rank expression.",
+      "hypotheses": "The antecedent 2 ≤ n applies to the graph being tested. An intermediate graph in the mixed construction can have order one.",
+      "nonvacuity": "A triangle qualifies for the mixed implication. A single pentagon qualifies for the cycles-only implication.",
+      "quantifiers": "The outer binders range over every natural order n and every simple graph G on Fin n, with one common pair of hypotheses for both results.",
+      "scope_and_credit": "Zhang and Dong work with simple graphs in §1 and restrict §5 to order at least two. The archive supplies the two construction-specific conclusions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The mixed condition includes exactly three, and the real inequality includes equality with the clique threshold as an input.",
+      "clause": "clique-number",
+      "conclusion": "The mixed argument starts at the real cast of G.cliqueNum. The cycles-only result first asserts G.cliqueNum = 2.",
+      "definitions": "The maximum cardinality of a clique in the finite graph is expressed by the natural number G.cliqueNum.",
+      "dependencies": "The clique calculation uses finiteness and the absence of edges between vertices exclusive to opposite sides of a gluing.",
+      "hypotheses": "The mixed-class inequality assumes a clique of size at least three. The cycles-only implication assumes membership in Cycles.",
+      "nonvacuity": "A triangle with a pentagon attached along an edge has clique number three, and a pentagon alone has clique number two.",
+      "quantifiers": "The clique number is computed separately for every quantified graph G, for both the mixed-class hypothesis and the cycles-only conclusion.",
+      "scope_and_credit": "The clique number and real threshold come from Zhang and Dong §5. The two class-specific clique statements follow the fixed archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One color is included via successor of zero. The real expression p.eval (x - 1) uses real subtraction in both branches.",
+      "clause": "ordinary-chromatic-polynomial",
+      "conclusion": "The infinitely many distinct real arguments characterize the ordinary chromatic polynomial uniquely. All inequality arguments then use ordinary real evaluation of p.",
+      "definitions": "G.Coloring with palette Fin k.succ gives proper colorings by labelled colors. Nat.card supplies the finite count, cast to the reals.",
+      "dependencies": "The finite graph and labelled palette supply the counting interpretation. Infinitely many distinct integer arguments give polynomial uniqueness.",
+      "hypotheses": "The graph has a finite vertex set. Each palette is finite and has exactly the positive number of labels indicated by its successor index.",
+      "nonvacuity": "The ordinary polynomial exists for finite simple graphs, for example by the independent-set falling-factorial expansion in §2, equation (2.1).",
+      "quantifiers": "For each G and real polynomial p, the predicate tests all positive integer arguments by taking the successor of every natural number.",
+      "scope_and_credit": "The coloring definition follows Zhang and Dong §1, lines 52–59 of the fixed text. Equation (2.1) supplies the standard expansion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base constructors allow zero attachments. A shared clique of size one is a vertex, and size two forces an edge on both sides.",
+      "clause": "exact-clique-gluing",
+      "conclusion": "The images share exactly the specified clique and all other attached vertices are fresh. Every result edge comes from one of the two pieces.",
+      "definitions": "The ranges cover the result, their intersection has cardinality s, and its preimage is a clique in each piece. Adjacency is the union of the two images.",
+      "dependencies": "The conditions on embeddings give exact intersection and edge union. Mixed and Cycles impose finite derivations with the allowable gluing steps.",
+      "hypotheses": "The old and attached pieces are finite simple graphs. The constructor supplies the permitted shared clique size and allowed shape of the attached piece.",
+      "nonvacuity": "The embeddings exist for a triangle and a pentagon sharing precisely one edge, with three new vertices in the pentagon.",
+      "quantifiers": "Each gluing step has two vertex embeddings as witnesses, and its adjacency equivalence applies to every ordered pair of result vertices.",
+      "scope_and_credit": "The exact gluing rules follow the TrureTuring archive Route at line 33. The paper poses the wider class-finding question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The domain includes x = ω(G). At this boundary the written proof uses P_G(ω(G) - 1) = 0 and P_G(ω(G)) > 0.",
+      "clause": "mixed-strict-inequality",
+      "conclusion": "The product of evaluations at x - 1 and x + 1 is strictly less than the square of the evaluation at x, for every real x ≥ ω(G).",
+      "definitions": "Mixed starts at the unique one-vertex simple graph and attaches complete graphs or odd cycles. The odd-cycle predicate uses an indexing permutation and cyclic successor adjacency.",
+      "dependencies": "The graph-class predicates, ordinary chromatic polynomial and clique number determine the implication. The archived proof uses the clique gluing identity and factor inequalities.",
+      "hypotheses": "A complete attachment shares a clique of size s with 1 ≤ s < b. An odd cycle has odd length at least five and shares a vertex or edge.",
+      "nonvacuity": "One can first attach a triangle to the initial vertex and then attach a pentagon along a triangle edge. The result has clique number three and an induced pentagon.",
+      "quantifiers": "For every G in the inductively generated Mixed class with clique number at least three, the conclusion quantifies over every eligible real x.",
+      "scope_and_credit": "This is Theorem A of the fixed TrureTuring archive, proposed by GPT Pro and checked and documented by Codex as a concrete answer to Problem 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The base odd cycle is allowed without further gluing, and length five is included. Even cycle-rank graphs satisfy the structural conclusions as well.",
+      "clause": "odd-cycle-family-structure",
+      "conclusion": "The target states G.Connected and G.cliqueNum = 2 as separate conjunctions under the cycles-class implication.",
+      "definitions": "The base graph is a simple cyclic graph on an odd number of at least five vertices. The graph retains connectedness and its largest clique has size two.",
+      "dependencies": "Nonempty shared cliques preserve connectedness. Every clique lies in one piece because opposite exclusive sides have no edges.",
+      "hypotheses": "The first piece and each attached piece satisfy the same odd-cycle predicate. Each added piece meets the existing graph in one vertex or a single edge.",
+      "nonvacuity": "The single pentagon and two pentagons glued along an edge both qualify and illustrate odd and even cycle rank.",
+      "quantifiers": "Every member of the inductively generated Cycles class must satisfy the two structural assertions regardless of its cycle-rank parity.",
+      "scope_and_credit": "Theorem B in the fixed archive states connectedness and clique number two for this class, as a construction chosen in response to Problem 6.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = 2 both sides vanish for every graph in the family. The archive exhibits failure near and above two in the even-rank case.",
+      "clause": "odd-cycle-rank-equivalence",
+      "conclusion": "The inequality is weak and holds on the whole real interval if and only if the cycle rank is odd. Both implications are literal in the target.",
+      "definitions": "The cycle rank of a connected graph is the number of edges minus the number of vertices plus one. Nat.card G.edgeSet + 1 - n expresses this as a natural number.",
+      "dependencies": "The earlier connectedness conclusion justifies the rank expression. An attachment adds one to the rank, and the archived proof addresses both signs of the parity criterion.",
+      "hypotheses": "The cycles-only construction and common polynomial hypothesis are in force. Connectedness gives at least n - 1 edges, so the natural subtraction gives the stated rank.",
+      "nonvacuity": "A single pentagon has cycle rank one. Two pentagons sharing an edge have nine edges and eight vertices, hence cycle rank two.",
+      "quantifiers": "For each cycles-only G, the entire assertion for every real x ≥ 2 is the left side of an equivalence with one graph-level parity condition.",
+      "scope_and_credit": "Theorem B supplies this restricted equivalence. Its stronger equality characterization and interval-of-failure claim are additional written results outside the frozen obligations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "821127bb30016bab524ebfab996c6cb13c4c73fc33887694c0c0e84351939210",
+  "repository": "lean4human/L4H-20261210-092324-00DB-zhang-dong-chromatic-log-concavity-clique-gluing",
+  "reviewer_operation": "site-review-0WsPxd3XTHiN3dFFT9H-Az9gSs_8Wxj91q9DT3DtLag",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven rows cover the frozen graph domain, clique number, chromatic polynomial, exact gluing, mixed-class strict inequality, cycles-only structural conclusions, and both directions of the parity criterion. Problem 6 sets the real-threshold class-finding context. The archive Theorems A and B are the precise registered scope. Their additional equality and failure-interval claims and the paper’s distinct Problem 7 are outside this frozen target.",
+  "source_digest": "10fc6ea78a4a8221c026f5e32e3982579967922967d0d785d6c306ca35c9a9d3",
+  "target_id": "proposition"
+}

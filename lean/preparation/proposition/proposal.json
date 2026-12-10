@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All graphs are finite and simple. The graph being tested has order $n=|V(G)|\\ge 2$.",
+      "id": "finite-simple-graph-order",
+      "lean_fragment": "  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (p : Polynomial ℝ),\n    2 ≤ n → ZhangDongP6.IsChromaticPolynomial G p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The number $\\omega(G)$ is the maximum size of a clique.",
+      "id": "clique-number",
+      "lean_fragment": "      (ZhangDongP6.Mixed n G → 3 ≤ G.cliqueNum →\n        ∀ x : ℝ, (G.cliqueNum : ℝ) ≤ x →\n          p.eval (x - 1) * p.eval (x + 1) < (p.eval x) ^ 2) ∧\n      (ZhangDongP6.Cycles n G →\n        G.Connected ∧ G.cliqueNum = 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $k$, $P_G(k)$ counts proper colorings from a palette of $k$ labelled colors. The unique polynomial with these values is evaluated over $\\mathbb R$.",
+      "id": "ordinary-chromatic-polynomial",
+      "lean_fragment": "/-- Positive integer evaluations characterize the ordinary chromatic polynomial. -/\ndef ZhangDongP6.IsChromaticPolynomial {n : ℕ} (G : SimpleGraph (Fin n))\n    (p : Polynomial ℝ) : Prop :=\n  ∀ k : ℕ, p.eval (k.succ : ℝ) = (Nat.card (G.Coloring (Fin k.succ)) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In each gluing step the two pieces meet in exactly the shared clique. The other vertices of the piece being attached are new. The union has exactly the edges of the two pieces. Each construction uses finitely many attachments, possibly zero.",
+      "id": "exact-clique-gluing",
+      "lean_fragment": "def ZhangDongP6.Glue {h b n : ℕ} (H : SimpleGraph (Fin h)) (B : SimpleGraph (Fin b))\n    (s : ℕ) (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ (i : Fin h ↪ Fin n) (j : Fin b ↪ Fin n),\n    Set.range i ∪ Set.range j = Set.univ ∧\n    Nat.card {v : Fin n // v ∈ Set.range i ∩ Set.range j} = s ∧\n    H.IsClique {a | i a ∈ Set.range j} ∧\n    B.IsClique {b | j b ∈ Set.range i} ∧\n    ∀ u v, G.Adj u v ↔\n      (∃ a a', i a = u ∧ i a' = v ∧ H.Adj a a') ∨\n      (∃ b b', j b = u ∧ j b' = v ∧ B.Adj b b')",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Start with one vertex. At each step, attach a complete graph $K_m$ along a clique $K_s$ with $1\\le s<m$, or attach an odd cycle of length at least five along a vertex or an edge. For every resulting graph $G$ with $\\omega(G)\\ge 3$, prove the strict inequality $P_G(x)^2>P_G(x-1)P_G(x+1)$ for all real $x\\ge\\omega(G)$.",
+      "id": "mixed-strict-inequality",
+      "lean_fragment": "      (ZhangDongP6.Mixed n G → 3 ≤ G.cliqueNum →\n        ∀ x : ℝ, (G.cliqueNum : ℝ) ≤ x →\n          p.eval (x - 1) * p.eval (x + 1) < (p.eval x) ^ 2) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Start with an odd cycle of length at least five and attach further odd cycles of length at least five along vertices or edges. Prove that every resulting graph $G$ is connected, that $\\omega(G)=2$",
+      "id": "odd-cycle-family-structure",
+      "lean_fragment": "      (ZhangDongP6.Cycles n G →\n        G.Connected ∧ G.cliqueNum = 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "that the weak inequality holds for every real $x\\ge 2$ if and only if the cycle rank $|E(G)|-|V(G)|+1$ is odd.",
+      "id": "odd-cycle-rank-equivalence",
+      "lean_fragment": "          ((∀ x : ℝ, 2 ≤ x → p.eval (x - 1) * p.eval (x + 1) ≤ (p.eval x) ^ 2) ↔\n            Odd (Nat.card G.edgeSet + 1 - n)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-77914f3d6d2b04173ff0c71f71fcf366ab3df316",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target registers two concrete answers. Mixed clique and odd-cycle gluings have a strict inequality at clique number at least three. In the odd-cycle-only class connectedness and clique number two always hold, and odd cycle rank is equivalent to the weak inequality throughout the real interval starting at two.",
+      "credit": "Meiqiao Zhang and Fengming Dong posed Problem 6 in arXiv:2611.32465v1. GPT Pro proposed the two results and Codex checked the reasoning and prepared their exposition in the fixed TrureTuring archive.",
+      "motivation": "Zhang and Dong give the optimal order-based real threshold for general graphs and the clique-number threshold for chordal graphs. Problem 6 asks for further classes with the latter threshold.",
+      "statement": "Zhang and Dong ask for graph classes beyond chordal graphs in which the ordinary chromatic polynomial obeys\n$$\nP_G(x)^2\\ge P_G(x-1)P_G(x+1)\\qquad\\text{for every real }x\\ge\\omega(G).\n$$\nEstablish the following two gluing results.\n\n1. Start with one vertex. At each step, attach a complete graph $K_m$ along a clique $K_s$ with $1\\le s<m$, or attach an odd cycle of length at least five along a vertex or an edge. For every resulting graph $G$ with $\\omega(G)\\ge 3$, prove the strict inequality $P_G(x)^2>P_G(x-1)P_G(x+1)$ for all real $x\\ge\\omega(G)$.\n2. Start with an odd cycle of length at least five and attach further odd cycles of length at least five along vertices or edges. Prove that every resulting graph $G$ is connected, that $\\omega(G)=2$, and that the weak inequality holds for every real $x\\ge 2$ if and only if the cycle rank $|E(G)|-|V(G)|+1$ is odd.",
+      "title": "Chromatic Log-Concavity for Clique and Odd-Cycle Gluings (Zhang–Dong, Problem 6)"
+    },
+    "zh": {
+      "contribution": "冻结命题登记档案给出的两项具体回答。混合粘合类在团数至少为三时满足严格不等式。纯奇圈粘合类总是连通且团数为二，其圈秩为奇数当且仅当弱不等式在从二开始的整个实数区间成立。",
+      "credit": "Meiqiao Zhang 与 Fengming Dong 在 arXiv:2611.32465v1 提出第 6 题。GPT Pro 提出两项图类结果，Codex 核对论证并整理于固定 TrureTuring 档案。",
+      "motivation": "张、董已给出一般图的最优阶数阈值，并证明弦图可用团数作实数阈值。论文第 6 题询问还有哪些图类可以采用团数阈值。",
+      "statement": "Zhang 和 Dong 问，除了弦图，还有哪些图类的普通色多项式满足\n$$\nP_G(x)^2\\ge P_G(x-1)P_G(x+1)\\qquad\\text{对所有实数 }x\\ge\\omega(G).\n$$\n证明以下两类粘合构造的结论。\n\n1. 从单个顶点开始。每一步沿一个团 $K_s$ 粘上完全图 $K_m$，其中 $1\\le s<m$，或沿一个顶点或一条边粘上长度至少为 $5$ 的奇圈。证明每个满足 $\\omega(G)\\ge3$ 的所得图 $G$，对所有实数 $x\\ge\\omega(G)$ 都有严格不等式 $P_G(x)^2>P_G(x-1)P_G(x+1)$。\n2. 从一个长度至少为 $5$ 的奇圈开始，再沿顶点或边逐次粘上长度至少为 $5$ 的奇圈。证明每个所得图 $G$ 都连通且满足 $\\omega(G)=2$，且上述非严格不等式对所有实数 $x\\ge2$ 都成立，当且仅当圈秩 $|E(G)|-|V(G)|+1$ 为奇数。",
+      "title": "完全图与奇圈粘合所得图的色多项式取值对数凹性（Zhang–Dong 第 6 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-092324-00DB-zhang-dong-chromatic-log-concavity-clique-gluing",
+  "review_scope": {
+    "boundary_cases": "Zero attachments are allowed at each base. The tested graph has at least two vertices. Both real thresholds are inclusive and the odd-cycle length bound includes five.",
+    "correspondence": {
+      "conclusion": "The mixed class has the strict inequality for every real x at least its clique number. In the cycles-only class connectedness and clique number two are unconditional within the class, and the weak inequality for every real x at least two is equivalent to odd cycle rank.",
+      "correspondence": "The two inductive constructors implement the operations in the frozen manuscript. The two conjuncts implement its results with the same hypotheses, real quantifiers, endpoint inclusion, strict or weak comparison, and parity equivalence.",
+      "definitions": "The target uses finite simple graphs on Fin n, exact vertex embeddings into a union along a shared clique, cyclic adjacency up to a permutation, and ordinary chromatic polynomials characterized by all positive integer coloring counts.",
+      "hypotheses": "Both branches use n at least two and the graph coloring characterization. The mixed class has the additional clique-number bound of three. The cycles-only class starts with one odd cycle and uses only odd-cycle attachments along vertices or edges.",
+      "reviewer": "site-review-0WsPxd3XTHiN3dFFT9H-Az9gSs_8Wxj91q9DT3DtLag",
+      "scope": "The archived Theorems A and B supply concrete classes for the class-finding Problem 6. Problem 7 is the distinct discrete characterization on the integer interval from chromatic number plus one through n minus two.",
+      "source_statement": "The fixed paper asks in §5, Problem 6, for classes beyond chordal graphs satisfying the weak inequality for every real x at least the clique number. The fixed archive states the two registered answers as Theorems A and B."
+    },
+    "dependencies": "The target imports Mathlib and defines its graph classes and coloring predicate in the frozen file. The paper supplies the question and standard conventions. The archive supplies the written results and records only algebraic Lean checks.",
+    "domains": "Graph orders, block sizes, coloring palette sizes, and cycle rank are natural numbers. The chromatic polynomial and all midpoint evaluations in the target are over the reals.",
+    "nonvacuity": "A triangle and pentagon joined along one edge witness a nonchordal graph in the mixed class. A single pentagon and two pentagons sharing an edge give both cycle-rank parities in the cycles-only class.",
+    "preparer": "site-publication-77914f3d6d2b04173ff0c71f71fcf366ab3df316",
+    "reviewer": "site-review-0WsPxd3XTHiN3dFFT9H-Az9gSs_8Wxj91q9DT3DtLag",
+    "source_sha256": "10fc6ea78a4a8221c026f5e32e3982579967922967d0d785d6c306ca35c9a9d3",
+    "target_digest": "8aecddbeed1aa2fbcd183ad1e5d2a5c85135c9a3e610ac2ff00918abbce273e5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Meiqiao Zhang",
+      "Fengming Dong"
+    ],
+    "locator": "§5, Problem 6, printed p. 11 (PDF p. 11).",
+    "path": "README.md",
+    "prior_credit": "Zhang and Dong posed Problem 6. Their Theorem 1 gives the general real threshold n − 1, and §5 proves the clique-number threshold for chordal graphs. GPT Pro proposed the two gluing results and Codex checked and documented their written proofs in the cited TrureTuring archive. The registered target expresses these two concrete answers to the class-finding question.",
+    "revision": "77914f3d6d2b04173ff0c71f71fcf366ab3df316",
+    "sha256": "10fc6ea78a4a8221c026f5e32e3982579967922967d0d785d6c306ca35c9a9d3"
+  },
+  "source_digest": "10fc6ea78a4a8221c026f5e32e3982579967922967d0d785d6c306ca35c9a9d3",
+  "sources": {
+    "README.md": {
+      "sha256": "10fc6ea78a4a8221c026f5e32e3982579967922967d0d785d6c306ca35c9a9d3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The two embedded pieces cover the vertices and meet in an s-vertex clique. -/\ndef ZhangDongP6.Glue {h b n : ℕ} (H : SimpleGraph (Fin h)) (B : SimpleGraph (Fin b))\n    (s : ℕ) (G : SimpleGraph (Fin n)) : Prop :=\n  ∃ (i : Fin h ↪ Fin n) (j : Fin b ↪ Fin n),\n    Set.range i ∪ Set.range j = Set.univ ∧\n    Nat.card {v : Fin n // v ∈ Set.range i ∩ Set.range j} = s ∧\n    H.IsClique {a | i a ∈ Set.range j} ∧\n    B.IsClique {b | j b ∈ Set.range i} ∧\n    ∀ u v, G.Adj u v ↔\n      (∃ a a', i a = u ∧ i a' = v ∧ H.Adj a a') ∨\n      (∃ b b', j b = u ∧ j b' = v ∧ B.Adj b b')\n\n/-- Graphs isomorphic to a simple odd cycle of length at least five. -/\ndef ZhangDongP6.IsOddCycle {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  5 ≤ n ∧ Odd n ∧\n    ∃ e : Fin n ≃ Fin n, ∀ u v, G.Adj u v ↔\n      ((e u).val + 1) % n = (e v).val ∨ ((e v).val + 1) % n = (e u).val\n\ninductive ZhangDongP6.Mixed : (n : ℕ) → SimpleGraph (Fin n) → Prop\n  | vertex : ZhangDongP6.Mixed 1 ⊥\n  | attachComplete {h b n s : ℕ} {H : SimpleGraph (Fin h)} {G : SimpleGraph (Fin n)} :\n      ZhangDongP6.Mixed h H → 1 ≤ s → s < b →\n        ZhangDongP6.Glue H (⊤ : SimpleGraph (Fin b)) s G → ZhangDongP6.Mixed n G\n  | attachCycle {h b n s : ℕ} {H : SimpleGraph (Fin h)} {B : SimpleGraph (Fin b)}\n      {G : SimpleGraph (Fin n)} :\n      ZhangDongP6.Mixed h H → ZhangDongP6.IsOddCycle B → (s = 1 ∨ s = 2) →\n        ZhangDongP6.Glue H B s G → ZhangDongP6.Mixed n G\n\ninductive ZhangDongP6.Cycles : (n : ℕ) → SimpleGraph (Fin n) → Prop\n  | cycle {n : ℕ} {G : SimpleGraph (Fin n)} :\n      ZhangDongP6.IsOddCycle G → ZhangDongP6.Cycles n G\n  | attach {h b n s : ℕ} {H : SimpleGraph (Fin h)} {B : SimpleGraph (Fin b)}\n      {G : SimpleGraph (Fin n)} :\n      ZhangDongP6.Cycles h H → ZhangDongP6.IsOddCycle B → (s = 1 ∨ s = 2) →\n        ZhangDongP6.Glue H B s G → ZhangDongP6.Cycles n G\n\n/-- Positive integer evaluations characterize the ordinary chromatic polynomial. -/\ndef ZhangDongP6.IsChromaticPolynomial {n : ℕ} (G : SimpleGraph (Fin n))\n    (p : Polynomial ℝ) : Prop :=\n  ∀ k : ℕ, p.eval (k.succ : ℝ) = (Nat.card (G.Coloring (Fin k.succ)) : ℝ)\n\n/-- Two graph classes for the real clique threshold in Zhang and Dong's Problem 6. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) (p : Polynomial ℝ),\n    2 ≤ n → ZhangDongP6.IsChromaticPolynomial G p →\n      (ZhangDongP6.Mixed n G → 3 ≤ G.cliqueNum →\n        ∀ x : ℝ, (G.cliqueNum : ℝ) ≤ x →\n          p.eval (x - 1) * p.eval (x + 1) < (p.eval x) ^ 2) ∧\n      (ZhangDongP6.Cycles n G →\n        G.Connected ∧ G.cliqueNum = 2 ∧\n          ((∀ x : ℝ, 2 ≤ x → p.eval (x - 1) * p.eval (x + 1) ≤ (p.eval x) ^ 2) ↔\n            Odd (Nat.card G.edgeSet + 1 - n)))\n",
+    "state": "preparing",
+    "target_digest": "8aecddbeed1aa2fbcd183ad1e5d2a5c85135c9a3e610ac2ff00918abbce273e5"
+  },
+  "target_id": "proposition"
+}
