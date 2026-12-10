@@ -24,6 +24,30 @@
           "value": "把五边形沿一条边粘到三角形上，可得到团数为三的非弦图实例。对于团数为二的第二类图，圈秩的奇偶性决定不等式是否在整个实数区间上成立。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero attachments are allowed at each base. The tested graph has at least two vertices. Both real thresholds are inclusive and the odd-cycle length bound includes five.",
+        "correspondence": {
+          "conclusion": "The mixed class has the strict inequality for every real x at least its clique number. In the cycles-only class connectedness and clique number two are unconditional within the class, and the weak inequality for every real x at least two is equivalent to odd cycle rank.",
+          "correspondence": "The two inductive constructors implement the operations in the frozen manuscript. The two conjuncts implement its results with the same hypotheses, real quantifiers, endpoint inclusion, strict or weak comparison, and parity equivalence.",
+          "definitions": "The target uses finite simple graphs on Fin n, exact vertex embeddings into a union along a shared clique, cyclic adjacency up to a permutation, and ordinary chromatic polynomials characterized by all positive integer coloring counts.",
+          "hypotheses": "Both branches use n at least two and the graph coloring characterization. The mixed class has the additional clique-number bound of three. The cycles-only class starts with one odd cycle and uses only odd-cycle attachments along vertices or edges.",
+          "reviewer": "site-review-0WsPxd3XTHiN3dFFT9H-Az9gSs_8Wxj91q9DT3DtLag",
+          "scope": "The archived Theorems A and B supply concrete classes for the class-finding Problem 6. Problem 7 is the distinct discrete characterization on the integer interval from chromatic number plus one through n minus two.",
+          "source_statement": "The fixed paper asks in §5, Problem 6, for classes beyond chordal graphs satisfying the weak inequality for every real x at least the clique number. The fixed archive states the two registered answers as Theorems A and B."
+        },
+        "dependencies": "The target imports Mathlib and defines its graph classes and coloring predicate in the frozen file. The paper supplies the question and standard conventions. The archive supplies the written results and records only algebraic Lean checks.",
+        "domains": "Graph orders, block sizes, coloring palette sizes, and cycle rank are natural numbers. The chromatic polynomial and all midpoint evaluations in the target are over the reals.",
+        "evidence": {
+          "audit_sha256": "aae7b6f203b6b5e072014189556142257e176a559fadae6394af36ce9f1cabc8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "821127bb30016bab524ebfab996c6cb13c4c73fc33887694c0c0e84351939210"
+        },
+        "nonvacuity": "A triangle and pentagon joined along one edge witness a nonchordal graph in the mixed class. A single pentagon and two pentagons sharing an edge give both cycle-rank parities in the cycles-only class.",
+        "preparer": "site-publication-77914f3d6d2b04173ff0c71f71fcf366ab3df316",
+        "reviewer": "site-review-0WsPxd3XTHiN3dFFT9H-Az9gSs_8Wxj91q9DT3DtLag",
+        "source_sha256": "10fc6ea78a4a8221c026f5e32e3982579967922967d0d785d6c306ca35c9a9d3",
+        "target_digest": "8aecddbeed1aa2fbcd183ad1e5d2a5c85135c9a3e610ac2ff00918abbce273e5"
+      },
       "source": {
         "authors": [
           "Meiqiao Zhang",
@@ -35,7 +59,7 @@
         "revision": "77914f3d6d2b04173ff0c71f71fcf366ab3df316",
         "sha256": "10fc6ea78a4a8221c026f5e32e3982579967922967d0d785d6c306ca35c9a9d3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8aecddbeed1aa2fbcd183ad1e5d2a5c85135c9a3e610ac2ff00918abbce273e5"
     }
   }
